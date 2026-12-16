@@ -1,0 +1,71 @@
+-- نسخه 2.0.5: تکمیل بانک اسپم، تبلیغات و کلاهبرداری با الگوهای جمع‌آوری‌شده تاکنون
+-- کلیدواژه‌ها برای تشخیص متن پیام، پیش‌شماره‌ها به‌صورت قالب غیرفعال (با احتیاط فعال شوند — خانواده ۳۰۰۰/۵۰۰۰ شامل کد OTP بانک‌ها هم هست)
+SET NAMES utf8mb4;
+
+INSERT IGNORE INTO `spam_rules` (`value`, `normalized_value`, `rule_type`, `report_kind`, `source`, `note`, `is_active`) VALUES
+-- ============ تبلیغات و اسپم (ad_spam) ============
+('کسب درآمد اینترنتی', 'کسب درآمد اینترنتی', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'وعده کسب درآمد اینترنتی', 1),
+('درآمد میلیونی', 'درآمد میلیونی', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'وعده درآمد غیرواقعی', 1),
+('کار در منزل با درآمد', 'کار در منزل با درآمد', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم شغل خانگی', 1),
+('سود روزانه تضمینی', 'سود روزانه تضمینی', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'وعده سود تضمینی (طرح پانزی)', 1),
+('سرمایه گذاری مطمئن سود', 'سرمایه گذاری مطمئن سود', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم طرح‌های سرمایه‌گذاری', 1),
+('باینری آپشن', 'باینری آپشن', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'تبلیغات پلتفرم قمار شبه‌سرمایه‌گذاری', 1),
+('فارکس تضمینی', 'فارکس تضمینی', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم آموزش فارکس', 1),
+('پکیج آموزش فارکس', 'پکیج آموزش فارکس', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم فروش پکیج فارکس', 1),
+('دراپ شیپینگ تضمینی', 'دراپ شیپینگ تضمینی', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم درآمد دراپ‌شیپینگ', 1),
+('همکاری در فروش میلیونی', 'همکاری در فروش میلیونی', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم بازاریابی شبکه‌ای', 1),
+('وام فوری بدون ضامن', 'وام فوری بدون ضامن', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'تبلیغات وام فوری', 1),
+('وام بدون بهره فوری', 'وام بدون بهره فوری', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'تبلیغات وام جعلی', 1),
+('خرید اقساطی بدون ضامن', 'خرید اقساطی بدون ضامن', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'تبلیغات خرید اقساطی', 1),
+('اینترنت رایگان هدیه', 'اینترنت رایگان هدیه', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'فیشینگ/اسپم اینترنت رایگان', 1),
+('شارژ هدیه کلیک کنید', 'شارژ هدیه کلیک کنید', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم شارژ هدیه با لینک', 1),
+('کد شارژ رایگان', 'کد شارژ رایگان', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم شارژ رایگان', 1),
+('طرح شارژ ویژه', 'طرح شارژ ویژه', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'تبلیغات طرح اپراتوری انبوه', 1),
+('برنده شدید', 'برنده شدید', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم قرعه‌کشی جعلی', 1),
+('قرعه کشی جایزه', 'قرعه کشی جایزه', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم قرعه‌کشی', 1),
+('جایزه نقدی دریافت کنید', 'جایزه نقدی دریافت کنید', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم جایزه نقدی', 1),
+('مسابقه بزرگ جایزه', 'مسابقه بزرگ جایزه', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم مسابقه جایزه‌ای', 1),
+('افزایش فالوور واقعی', 'افزایش فالوور واقعی', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم فروش فالوور', 1),
+('خرید فالوور و لایک', 'خرید فالوور و لایک', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم فروش فالوور/لایک', 1),
+('استخدام فوری با درآمد بالا', 'استخدام فوری با درآمد بالا', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم استخدام دروغین', 1),
+('مدرک بین المللی بدون آزمون', 'مدرک بین المللی بدون آزمون', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم فروش مدرک', 1),
+('مهاجرت تضمینی', 'مهاجرت تضمینی', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم مهاجرت تضمینی', 1),
+('پذیرش دانشگاه تضمینی', 'پذیرش دانشگاه تضمینی', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم پذیرش جعلی', 1),
+('سیگار الکترونیکی ارزان', 'سیگار الکترونیکی ارزان', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'تبلیغات دخانیات (خلاف مقررات)', 1),
+('پکیج طلایی دسترسی ویژه', 'پکیج طلایی دسترسی ویژه', 'KEYWORD_BLOCK', 'ad_spam', 'manual_import', 'اسپم فروش پکیج', 1),
+-- ============ مشکوک و کلاهبرداری (suspicious_fraud) ============
+('ابلاغ الکترونیک ثنا', 'ابلاغ الکترونیک ثنا', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ ابلاغیه ثنا', 1),
+('ورود به سامانه ثنا', 'ورود به سامانه ثنا', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ سامانه ثنا با لینک', 1),
+('پرونده قضایی ثبت شده', 'پرونده قضایی ثبت شده', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ پرونده قضایی جعلی', 1),
+('ابلاغیه حکم قضایی', 'ابلاغیه حکم قضایی', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ حکم قضایی', 1),
+('برداشت از سهام عدالت', 'برداشت از سهام عدالت', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'کلاهبرداری برداشت سهام عدالت', 1),
+('تسهیم سهام عدالت', 'تسهیم سهام عدالت', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'کلاهبرداری تسهیم سهام', 1),
+('یارانه نقدی دریافت', 'یارانه نقدی دریافت', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ یارانه', 1),
+('واریز نشدن یارانه', 'واریز نشدن یارانه', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ یارانه با لینک', 1),
+('مرسوله شما در انبار متوقف', 'مرسوله شما در انبار متوقف', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'کلاهبرداری مرسوله پستی', 1),
+('هزینه مرسوله را پرداخت', 'هزینه مرسوله را پرداخت', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'کلاهبرداری پرداخت هزینه پست', 1),
+('مرسوله پستی آدرس ناقص', 'مرسوله پستی آدرس ناقص', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ تکمیل آدرس پستی', 1),
+('حساب بانکی شما مسدود شده', 'حساب بانکی شما مسدود شده', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ مسدودی حساب', 1),
+('کارت بانکی شما مسدود', 'کارت بانکی شما مسدود', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ مسدودی کارت', 1),
+('برای رفع انسداد حساب', 'برای رفع انسداد حساب', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ رفع انسداد', 1),
+('احراز هویت بانکی فوری', 'احراز هویت بانکی فوری', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ احراز هویت بانکی', 1),
+('رمز پویا را اعلام کنید', 'رمز پویا را اعلام کنید', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'سرقت رمز پویا (OTP)', 1),
+('رمز دوم را به این شماره', 'رمز دوم را به این شماره', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'سرقت رمز دوم', 1),
+('کد تایید را اعلام کنید', 'کد تایید را اعلام کنید', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'سرقت کد تایید پیامکی', 1),
+('اطلاعات کارت خود را ارسال', 'اطلاعات کارت خود را ارسال', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'سرقت اطلاعات کارت بانکی', 1),
+('عوارض خودرو پرداخت', 'عوارض خودرو پرداخت', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ عوارض خودرو', 1),
+('جریمه رانندگی پرداخت لینک', 'جریمه رانندگی پرداخت لینک', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ جریمه رانندگی', 1),
+('بازگشت وجه تضمینی', 'بازگشت وجه تضمینی', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'کلاهبرداری بازگشت وجه', 1),
+('اسکرین شات واریز را ارسال', 'اسکرین شات واریز را ارسال', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'الگوی کلاهبرداری خرید و فروش', 1),
+('سیم کارت شما به نام دیگری', 'سیم کارت شما به نام دیگری', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ سیم‌کارت به نام دیگری', 1),
+('قطع سیم کارت پلیس', 'قطع سیم کارت پلیس', 'KEYWORD_BLOCK', 'suspicious_fraud', 'manual_import', 'فیشینگ با هویت پلیس', 1),
+-- ============ قالب‌های پیش‌شماره انبوه (غیرفعال — با احتیاط فعال شوند) ============
+('3000%', '3000', 'PREFIX_BLOCK', 'ad_spam', 'manual_import', 'خانواده پیش‌شماره انبوه ۳۰۰۰ — هشدار: کد OTP بانک‌ها هم از این خانواده ارسال می‌شود؛ فقط پس از بررسی فعال شود', 0),
+('5000%', '5000', 'PREFIX_BLOCK', 'ad_spam', 'manual_import', 'خانواده پیش‌شماره انبوه ۵۰۰۰ — هشدار: برخی پیام‌های خدماتی بانک از این خانواده ارسال می‌شوند؛ فقط پس از بررسی فعال شود', 0),
+('50004%', '50004', 'PREFIX_BLOCK', 'ad_spam', 'manual_import', 'پیش‌شماره پنل‌های پیام انبوه ۵۰۰۰۴ — احتمال بالای تبلیغات', 0),
+('50001%', '50001', 'PREFIX_BLOCK', 'ad_spam', 'manual_import', 'پیش‌شماره پنل‌های پیام انبوه ۵۰۰۰۱ — احتمال بالای تبلیغات', 0),
+('985000%', '985000', 'PREFIX_BLOCK', 'ad_spam', 'manual_import', 'پیش‌شماره پنل پیام انبوه ۵۰۰۰ — احتمال بالای تبلیغات', 0);
+
+-- بروزرسانی نسخه بانک قواعد تا اپ‌های نصب‌شده بانک جدید را از سرور دریافت کنند
+INSERT INTO `app_settings` (`setting_key`, `setting_value`) VALUES ('blocklist_version', '2')
+ON DUPLICATE KEY UPDATE `setting_value` = CAST(`setting_value` AS UNSIGNED) + 1;

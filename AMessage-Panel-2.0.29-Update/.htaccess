@@ -1,0 +1,39 @@
+# Separe Payamak cPanel Backend & Admin Panel
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Protect sensitive directories and dotfiles
+<FilesMatch "(^\.env|\.sql$|\.lock$|\.md$|composer\.(json|lock))">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to internal directories
+    RewriteRule ^(config|database|src|storage)/ - [F,L]
+
+    # Forward Authorization header to PHP on cPanel CGI / FastCGI / LiteSpeed
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Route /api/v1/... to api/v1.php cleanly
+    RewriteRule ^api/v1/?(.*)$ api/v1.php?route=$1 [QSA,L]
+
+    # Route non-file requests to index.php (Admin Panel)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>

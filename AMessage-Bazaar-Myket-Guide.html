@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای جامع کانفیگ دو سورس کافه‌بازار و مایکت + پنل یکپارچه پیامک‌یار</title>
+<style>
+:root{
+  --bg:#0f1420; --card:#171e2e; --card2:#1d2536; --line:#2a3448;
+  --fg:#e8edf7; --muted:#9aa7bf; --accent:#4f8cff; --accent2:#22c55e;
+  --amber:#f59e0b; --rose:#f43f5e; --violet:#a78bfa; --cyan:#22d3ee;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif;line-height:2;font-size:15.5px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#16233f 0%,#101726 60%);border-bottom:1px solid var(--line);padding:40px 16px 28px;margin-bottom:28px}
+.hero-in{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(1.35rem,4.2vw,2.05rem);margin:0 0 10px}
+.hero p{color:var(--muted);margin:4px 0;font-size:.93rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.8rem;color:var(--muted)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 28px}
+nav.toc b{display:block;margin-bottom:10px;font-size:1rem}
+nav.toc ol{margin:0;padding-right:20px;columns:2;column-gap:28px}
+nav.toc li{margin:3px 0;font-size:.9rem}
+nav.toc a{color:var(--accent);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+@media (max-width:640px){nav.toc ol{columns:1}}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;margin-bottom:22px;scroll-margin-top:16px}
+h2{font-size:clamp(1.05rem,3.4vw,1.35rem);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+h2 .n{background:var(--accent);color:#fff;border-radius:10px;min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem}
+h3{font-size:1.02rem;margin:22px 0 8px;color:var(--accent2);border-right:3px solid var(--accent2);padding-right:10px}
+h4{font-size:.95rem;margin:16px 0 6px;color:var(--cyan)}
+p{margin:8px 0;color:#d5dceb}
+ul,ol{margin:8px 0;padding-right:22px}
+li{margin:5px 0}
+.why{background:rgba(79,140,255,.08);border:1px solid rgba(79,140,255,.35);border-radius:12px;padding:12px 16px;margin:12px 0}
+.why::before{content:"نکته کلیدی — ";font-weight:800;color:var(--accent)}
+.warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.4);border-radius:12px;padding:12px 16px;margin:12px 0;color:#fde9c8}
+.danger{background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.4);border-radius:12px;padding:12px 16px;margin:12px 0;color:#fecdd3}
+.ok{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.4);border-radius:12px;padding:12px 16px;margin:12px 0;color:#bbf7d0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:var(--card2);color:var(--muted);white-space:nowrap}
+td code, p code, li code{background:#0c111c;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.83rem;direction:ltr;display:inline-block;font-family:Consolas,monospace;color:#8fd0ff}
+pre{background:#0c111c;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.84rem;line-height:1.7;color:#cfe7ff;margin:10px 0}
+.flow{background:#0c111c;border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;direction:rtl}
+.flow b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:12px 0}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini h5{margin:0 0 6px;font-size:.94rem;color:var(--accent)}
+.mini p{margin:0;font-size:.85rem;color:var(--muted)}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.75rem;margin-inline-start:6px}
+.b-baz{background:rgba(34,197,94,.15);color:#6ee7a0;border:1px solid rgba(34,197,94,.4)}
+.b-myk{background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+.b-php{background:rgba(79,140,255,.15);color:#93c5fd;border:1px solid rgba(79,140,255,.4)}
+.foot{color:var(--muted);font-size:.82rem;text-align:center;margin-top:30px}
+details{background:var(--card2);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px}
+details summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--accent)}
+details[open] summary{border-bottom:1px dashed var(--line);margin-bottom:8px}
+@media print{body{background:#fff;color:#000}section,.mini,details,pre,.flow{border-color:#bbb;background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="hero-in">
+  <h1>🛒 راهنمای جامع پیکربندی دو سورس کافه‌بازار و مایکت + پنل یکپارچه پیامک‌یار</h1>
+  <p>مرجع کامل نصب، تنظیم و انتشار هم‌زمان دو نسخه <b>کافه‌بازار (ریشه پروژه)</b> و <b>مایکت (<code>AndroidMyket/</code>)</b> متصل به <b>یک پنل مدیریت PHP واحد</b></p>
+  <div class="meta">
+    <span>🟢 سورس کافه‌بازار: ریشه مخزن (<code>APP_MARKET = "bazaar"</code>)</span>
+    <span>🟡 سورس مایکت: پوشه <code>AndroidMyket/</code> (<code>APP_MARKET = "myket"</code>)</span>
+    <span>🖥 نسخه پنل یکپارچه: <code>2.0.37</code></span>
+    <span>📦 شناسه پکیج هر دو نسخه: <code>com.AMessage.apktak</code></span>
+  </div>
+</div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <b>فهرست راهنما</b>
+  <ol>
+    <li><a href="#arch">معماری دو سورس و یک پنل واحد</a></li>
+    <li><a href="#panel">گام ۱: نصب و پیکربندی پنل PHP یکپارچه (cPanel)</a></li>
+    <li><a href="#bazaar">گام ۲: پیکربندی و بیلد سورس کافه‌بازار (ریشه)</a></li>
+    <li><a href="#myket">گام ۳: پیکربندی و بیلد سورس مایکت (AndroidMyket)</a></li>
+    <li><a href="#matrix">جدول مرجع تمام کلیدها و محل قرارگیری آن‌ها</a></li>
+    <li><a href="#plans">تنظیم پلن‌ها، SKUهای مشترک و مارکت هدف</a></li>
+    <li><a href="#signing">امضای دیجیتال (Keystore) و انتشار در هر دو مارکت</a></li>
+    <li><a href="#troubleshoot">چک‌لیست تست و عیب‌یابی سریع</a></li>
+  </ol>
+</nav>
+
+<!-- ================= 1. معماری ================= -->
+<section id="arch">
+  <h2><span class="n">۱</span>معماری دو سورس اندروید و یک پنل واحد</h2>
+  <p>در این ساختار، کل کدهای پیام‌رسان، موتور ضدتبلیغات، رابط کاربری و لایه امنیتی بین دو نسخه کاملاً یکسان است و فقط درگاه پرداخت درون‌برنامه‌ای (IAB) از هم جدا شده است تا با قوانین هر مارکت تداخل نداشته باشد:</p>
+
+  <div class="grid3">
+    <div class="mini">
+      <h5>🟢 سورس کافه‌بازار <span class="badge b-baz">ریشه پروژه</span></h5>
+      <p>مسیر: پوشه ریشه (<code>/app</code>)<br>
+      SDK پرداخت: <b>Poolakey</b> کافه‌بازار<br>
+      مقدار بیلد: <code>BuildConfig.APP_MARKET = "bazaar"</code><br>
+      کلید اپ: <code>BAZAAR_RSA_PUBLIC_KEY</code></p>
+    </div>
+    <div class="mini">
+      <h5>🟡 سورس مایکت <span class="badge b-myk">AndroidMyket/</span></h5>
+      <p>مسیر: <code>AndroidMyket/</code> (پروژه مستقل Gradle)<br>
+      SDK پرداخت: <b><code>ir.myket:billing:2.2</code></b> (<code>IabHelper</code>)<br>
+      مقدار بیلد: <code>BuildConfig.APP_MARKET = "myket"</code><br>
+      کلید اپ: <code>MYKET_RSA_PUBLIC_KEY</code></p>
+    </div>
+    <div class="mini">
+      <h5>🔵 پنل مدیریت PHP <span class="badge b-php">مشترک</span></h5>
+      <p>مسیر: <code>AMessage-Panel-2.0.29-Install</code> (یا بسته آپدیت)<br>
+      پشتیبانی هم‌زمان از <code>BazaarClient</code> و <code>MyketClient</code><br>
+      تشخیص خودکار مارکت از پارامتر <code>app_market</code> در API</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <b>جریان خرید در کافه‌بازار:</b> اپ (Poolakey) ← پرداخت کاربر در کافه‌بازار ← ارسال رسید با <code>app_market=bazaar</code> به پنل PHP ← تایید سرورساید پنل با <b>پیشخان بازار (<code>BazaarClient</code>)</b> ← صدور توکن VIP امضاشده<br><br>
+    <b>جریان خرید در مایکت:</b> اپ <code>AndroidMyket</code> (<code>IabHelper</code>) ← پرداخت کاربر در مایکت ← ارسال رسید با <code>app_market=myket</code> به همان پنل PHP ← تایید سرورساید پنل با <b>API مایکت (<code>MyketClient</code>)</b> ← صدور توکن VIP امضاشده
+  </div>
+
+  <div class="why">هر دو سورس به <b>یک نشانی سرور (<code>BACKEND_BASE_URL</code>)</b> و <b>یک کلید HMAC (<code>BACKEND_HMAC_SECRET</code>)</b> متصل می‌شوند. اگر کاربری یک بار اشتراک بخرد یا با شماره موبایل خود وارد شود، وضعیت اشتراک، هدیه‌ها، بلک‌لیست ضدتبلیغات و سوابق خرید او در یک دیتابیس واحد مدیریت می‌شود.</div>
+</section>
+
+<!-- ================= 2. پنل PHP ================= -->
+<section id="panel">
+  <h2><span class="n">۲</span>گام ۱: نصب یا بروزرسانی و تنظیم پنل PHP یکپارچه</h2>
+  <p>ابتدا مطمئن شوید پنل روی نسخه <b>2.0.37</b> (یا بالاتر) قرار دارد تا ماژول تایید خرید مایکت (<code>MyketClient.php</code>)، انتخاب «مارکت هدف» برای پلن‌ها و بخش «خریدها (بازار و مایکت)» فعال باشد.</p>
+
+  <h3>الف) نصب تازه یا بروزرسانی پنل روی هاست cPanel</h3>
+  <div class="grid2">
+    <div class="mini">
+      <h5>نصب از صفر (هاست جدید)</h5>
+      <p>محتوای پوشه <code>AMessage-Panel-2.0.29-Install/</code> را روی هاست آپلود کنید، یک دیتابیس MySQL بسازید و نشانی <code>https://yourdomain.com/install.php</code> را باز کنید. پس از پایان نصب، فایل <code>install.php</code> را برای امنیت حذف یا غیرفعال کنید.</p>
+    </div>
+    <div class="mini">
+      <h5>ارتقای پنل قبلی (بدون حذف اطلاعات)</h5>
+      <p>فایل‌های پوشه <code>AMessage-Panel-2.0.29-Update/</code> را با overwrite روی هاست قبلی بریزید (<code>.env</code> و دیتابیس شما حفظ می‌شود) و سپس از داخل پنل ادمین بخش بروزرسانی را اجرا کنید یا یک بار صفحه پنل را باز کنید تا مایگریشن‌ها اعمال شوند.</p>
+    </div>
+  </div>
+
+  <h3>ب) استخراج مقادیر مشترک برای هر دو سورس اندروید</h3>
+  <ol>
+    <li>وارد پنل مدیریت وب شوید و به منوی <b>«تنظیمات و لاگ‌ها»</b> بروید.</li>
+    <li>مقادیر آماده کپی زیر را یادداشت کنید (این دو مقدار در <b>هر دو</b> سورس کافه‌بازار و مایکت کاملاً یکسان هستند):
+      <ul>
+        <li><code>BACKEND_BASE_URL</code>: نشانی کامل API سرور همراه با <code>/api/v1</code> در انتها (برای مثال: <code>https://example.com/APIS/AmessageSms/api/v1</code>).</li>
+        <li><code>BACKEND_HMAC_SECRET</code>: کلید ۶۴ کاراکتری امضای درخواست‌ها (همان مقدار <code>HMAC_SECRET</code> در فایل <code>.env</code> سرور).</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>ج) تنظیم هم‌زمان کافه‌بازار و مایکت در منوی «پلن‌ها و مارکت‌ها»</h3>
+  <ol>
+    <li>در پنل ادمین وارد منوی <b>«پلن‌ها و مارکت‌ها»</b> شوید. در پایین فهرست پلن‌ها دو کارت اتصال جداگانه قرار دارد:</li>
+    <li><b>در کارت «اتصال کافه‌بازار (API پرداخت v2)»:</b>
+      <ul>
+        <li>وارد <code>pishkhan.cafebazaar.ir</code> شوید ← برنامه خود ← منوی <b>«API پیشخان بازار»</b> ← <b>«دریافت توکن جدید»</b>.</li>
+        <li>توکن را در فیلد <b>«توکن API پیشخان بازار»</b> و پکیج‌نیم (<code>com.AMessage.apktak</code>) را در <b>«نام پکیج»</b> وارد کنید.</li>
+        <li>در صورت نیاز به تخفیف واقعی در درگاه بازار، کلید بخش <b>«تخفیف پویا»</b> پیشخان را در فیلد <b>«کلید JWT تخفیف پویا (اختیاری)»</b> بگذارید.</li>
+        <li>روی <b>«ذخیره تنظیمات»</b> و سپس <b>«تست اتصال»</b> کلیک کنید تا پیام موفقیت نمایش داده شود.</li>
+      </ul>
+    </li>
+    <li><b>در کارت «اتصال مایکت (Myket Developer API v2)»:</b>
+      <ul>
+        <li>وارد پنل توسعه‌دهندگان مایکت (<code>myket.ir/panel</code>) شوید ← برنامه خود ← بخش <b>پرداخت درون‌برنامه‌ای / کلیدهای API</b>.</li>
+        <li>مقدار <b>Access Token (<code>X-Access-Token</code>)</b> را کپی کرده و در فیلد <b>«توکن دسترسی مایکت (X-Access-Token)»</b> پنل وارد کنید.</li>
+        <li>فیلد <b>«نام پکیج مایکت»</b> را برابر نام پکیج ثبت‌شده در مایکت (<code>com.AMessage.apktak</code>) بگذارید.</li>
+        <li>روی <b>«ذخیره تنظیمات مایکت»</b> و سپس <b>«تست اتصال مایکت»</b> کلیک کنید.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="warn"><b>هشدار امنیتی مهم:</b> <code>Access Token</code> مایکت و <code>توکن پیشخان بازار</code> هرگز نباید در فایل <code>.env</code> اندروید قرار بگیرند؛ جای آن‌ها فقط داخل پنل PHP است. در مقابل، کلیدهای عمومی <b>RSA Public Key</b> باید داخل فایل <code>.env</code> پروژه اندروید مربوط به خودشان قرار بگیرند.</div>
+
+  <h3>د) تنظیم Cron Job برای تمدید و بررسی خودکار هر دو مارکت</h3>
+  <p>اسکریپت <code>cron.php</code> پنل به‌صورت خودکار اشتراک‌های در حال انقضا (کمتر از ۲۴ ساعت) و خریدهای بررسی‌نشده را هم از <b>کافه‌بازار</b> و هم از <b>مایکت</b> استعلام مجدد می‌گیرد. در cPanel بخش Cron Jobs دستور زیر را هر ۵ یا ۱۵ دقیقه تنظیم کنید:</p>
+  <pre>curl -s "https://YOUR_DOMAIN/cron.php?secret=YOUR_CRON_SECRET" > /dev/null 2>&1</pre>
+</section>
+
+<!-- ================= 3. سورس کافه‌بازار ================= -->
+<section id="bazaar">
+  <h2><span class="n">۳</span>گام ۲: پیکربندی و بیلد سورس کافه‌بازار (ریشه پروژه)</h2>
+  <p>فولدر ریشه پروژه (<code>/app</code>) از قبل روی کافه‌بازار با <b>Poolakey SDK</b> تنظیم شده است (<code>BuildConfig.APP_MARKET = "bazaar"</code>). تمام ارتباط با پرداخت بازار توسط کلاس <code>BazaarBillingManager.kt</code> مدیریت می‌شود.</p>
+
+  <h3>۱) تنظیم فایل <code>.env</code> در ریشه پروژه</h3>
+  <p>در ریشه پروژه کنار فایل <code>.env.example</code>، فایل <code>.env</code> (یا در AI Studio بخش Secrets) را با سه کلید اصلی زیر مقداردهی کنید:</p>
+  <pre>BACKEND_BASE_URL=https://YOUR_DOMAIN/APIS/AmessageSms/api/v1
+BACKEND_HMAC_SECRET=YOUR_64_CHAR_HMAC_SECRET
+BAZAAR_RSA_PUBLIC_KEY=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...</pre>
+  <ul>
+    <li><b>محل دریافت <code>BAZAAR_RSA_PUBLIC_KEY</code>:</b> پیشخان کافه‌بازار ← برنامه شما ← پرداخت درون‌برنامه‌ای ← کلید RSA پرداخت. آن را یک‌خطی و بدون فاصله اضافه یا <code>"</code> وارد کنید.</li>
+    <li>نیازی به پر کردن متغیرهای سرور مثل <code>DB_*</code> یا <code>BAZAAR_PISHKHAN_API_SECRET</code> داخل <code>.env</code> اندروید نیست؛ پلاگین Secrets فقط فیلدهای مجاز اپ را وارد <code>BuildConfig</code> می‌کند.</li>
+  </ul>
+
+  <h3>۲) ساخت محصولات در پیشخان کافه‌بازار</h3>
+  <p>در بخش پرداخت درون‌برنامه‌ای پیشخان بازار، محصولاتی با همان <b>SKU</b>هایی که در پنل PHP تعریف کرده‌اید بسازید (مثلاً <code>separe_vip_1m</code>، <code>separe_vip_3m</code>، <code>separe_vip_1y</code>). اگر قصد استفاده از اشتراک دوره‌ای بازار دارید یا محصول مصرف‌نشدنی/اشتراکی می‌سازید، حتماً SKU در پیشخان با <code>sku</code> در پنل PHP یکسان باشد.</p>
+
+  <h3>۳) بررسی مشخصات کلیدی و خروجی گرفتن</h3>
+  <table>
+    <tr><th>مورد</th><th>مقدار در سورس کافه‌بازار</th></tr>
+    <tr><td>مسیر تنظیمات Gradle</td><td><code>app/build.gradle.kts</code> (ریشه)</td></tr>
+    <tr><td>شناسه برنامه (<code>applicationId</code>)</td><td><code>com.AMessage.apktak</code></td></tr>
+    <tr><td>نوع مارکت (<code>APP_MARKET</code>)</td><td><code>"bazaar"</code></td></tr>
+    <tr><td>کتابخانه پرداخت</td><td>Poolakey کافه‌بازار (<code>com.github.cafebazaar:Poolakey</code>)</td></tr>
+    <tr><td>دستور بیلد Debug / Release</td><td><code>./gradlew :app:assembleDebug</code> یا <code>./gradlew :app:bundleRelease</code></td></tr>
+  </table>
+</section>
+
+<!-- ================= 4. سورس مایکت ================= -->
+<section id="myket">
+  <h2><span class="n">۴</span>گام ۳: پیکربندی و بیلد سورس مایکت (<code>AndroidMyket/</code>)</h2>
+  <p>پوشه <code>AndroidMyket/</code> یک پروژه کاملاً مستقل اندرویدی است که تمام کدهای پیام‌رسان را عیناً دارد، اما به‌جای Poolakey از کتابخانه رسمی مایکت (<code>ir.myket:billing:2.2</code> و <code>IabHelper</code> در کلاس <code>MyketBillingManager.kt</code>) استفاده می‌کند و هیچ وابستگی به سرویس‌های پرداخت کافه‌بازار ندارد.</p>
+
+  <h3>۱) بررسی تنظیمات آماده مایکت در Gradle و Manifest</h3>
+  <p>این موارد از پیش در <code>AndroidMyket/</code> تنظیم شده‌اند و نیازی به تغییر دستی ندارند (مگر بخواهید <code>applicationId</code> را تغییر دهید):</p>
+  <ul>
+    <li><b>مخزن Maven مایکت:</b> در <code>AndroidMyket/settings.gradle.kts</code> آدرس <code>https://maven.myket.ir</code> اضافه شده است.</li>
+    <li><b>کتابخانه پرداخت:</b> در <code>AndroidMyket/gradle/libs.versions.toml</code> و <code>AndroidMyket/app/build.gradle.kts</code> وابستگی <code>ir.myket:billing:2.2</code> فعال است.</li>
+    <li><b>Placeholderهای مانیفست مایکت:</b> در <code>AndroidMyket/app/build.gradle.kts</code> مقادیر زیر تنظیم شده است تا با اپ مایکت روی گوشی ارتباط برقرار کند:
+      <pre>buildConfigField("String", "APP_MARKET", "\"myket\"")
+manifestPlaceholders["marketApplicationId"] = "ir.mservices.market"
+manifestPlaceholders["marketBindAddress"] = "ir.mservices.market.InAppBillingService.BIND"
+manifestPlaceholders["marketPermission"] = "ir.mservices.market.BILLING"</pre>
+    </li>
+    <li><b>تطبیق خطاها و تشخیص وضعیت مایکت:</b> در <code>AccountSubscriptionCoordinator.kt</code> تمام کدهای خطای اختصاصی مایکت (<code>MYKET_INVALID_PURCHASE</code>، <code>MYKET_FORBIDDEN</code>، <code>MYKET_NOT_CONFIGURED</code>، <code>MYKET_NETWORK_ERROR</code>، <code>MYKET_UPSTREAM_ERROR</code>، <code>MYKET_NOT_FOUND</code>) پشتیبانی شده‌اند.</li>
+  </ul>
+
+  <h3>۲) تنظیم فایل <code>AndroidMyket/.env</code></h3>
+  <p>داخل پوشه <code>AndroidMyket/</code> فایل <code>.env</code> بسازید (بر اساس <code>AndroidMyket/.env.example</code>) و دقیقاً این سه کلید را مقداردهی کنید:</p>
+  <pre>BACKEND_BASE_URL=https://YOUR_DOMAIN/APIS/AmessageSms/api/v1
+BACKEND_HMAC_SECRET=YOUR_64_CHAR_HMAC_SECRET
+MYKET_RSA_PUBLIC_KEY=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...</pre>
+  <ul>
+    <li><b>محل دریافت <code>MYKET_RSA_PUBLIC_KEY</code>:</b> پنل توسعه‌دهندگان مایکت ← برنامه شما ← پرداخت درون‌برنامه‌ای ← کلید عمومی <b>RSA Public Key</b> (متن کلید را به‌صورت یک خط کامل و بدون <code>BEGIN/END</code> یا فاصله اضافه قرار دهید).</li>
+    <li><code>BACKEND_BASE_URL</code> و <code>BACKEND_HMAC_SECRET</code> باید عیناً همان مقادیر سورس کافه‌بازار و پنل PHP باشند.</li>
+  </ul>
+
+  <h3>۳) ساخت محصولات در پنل توسعه‌دهندگان مایکت</h3>
+  <p>در پنل مایکت محصولات درون‌برنامه‌ای (یا اشتراک‌ها) را دقیقاً با همان شناسه‌های <b>SKU</b> تعریف‌شده در پنل PHP ایجاد و فعال کنید. نکته مثبت در بک‌اند پنل این است که <code>MyketClient.php</code> هنگام تایید رسید ابتدا سرویس اشتراک مایکت (<code>/purchases/subscriptions/...</code>) و در صورت نیاز سرویس محصول درون‌برنامه‌ای (<code>/purchases/products/...</code>) را خودکار چک می‌کند؛ بنابراین هم پلن اشتراکی و هم محصول عادی قابل تایید است.</p>
+
+  <h3>۴) دستورات بیلد و تست سورس مایکت</h3>
+  <p>برای بیلد سورس مایکت حتماً از سوئیچ <code>-p AndroidMyket</code> استفاده کنید تا پروژه مایکت مستقل از ریشه بیلد شود:</p>
+  <pre># اجرای تست‌های واحد سورس مایکت
+./gradlew -p AndroidMyket :app:testDebugUnitTest
+
+# ساخت خروجی دیباگ مایکت
+./gradlew -p AndroidMyket :app:assembleDebug
+
+# ساخت خروجی انتشار (APK یا AAB) مایکت
+./gradlew -p AndroidMyket :app:assembleRelease
+./gradlew -p AndroidMyket :app:bundleRelease</pre>
+  <p>یا اگر پروژه را در <b>Android Studio</b> باز می‌کنید، پوشه <code>AndroidMyket</code> را به عنوان یک پروژه مجزا باز کنید و خروجی بگیرید.</p>
+</section>
+
+<!-- ================= 5. جدول مرجع ================= -->
+<section id="matrix">
+  <h2><span class="n">۵</span>جدول مرجع کلیدها و محل دقیق قرارگیری آن‌ها</h2>
+  <p>برای جلوگیری از اشتباه در جابه‌جایی کلیدهای کافه‌بازار و مایکت، از جدول زیر به عنوان مرجع نهایی استفاده کنید:</p>
+  <table>
+    <tr>
+      <th>نام کلید / تنظیم</th>
+      <th>سورس کافه‌بازار (<code>/.env</code>)</th>
+      <th>سورس مایکت (<code>AndroidMyket/.env</code>)</th>
+      <th>پنل PHP (وب / <code>.env</code> سرور)</th>
+      <th>توضیح</th>
+    </tr>
+    <tr>
+      <td><code>BACKEND_BASE_URL</code></td>
+      <td>✅ بله (یکسان)</td>
+      <td>✅ بله (یکسان)</td>
+      <td>کپی از بخش تنظیمات پنل</td>
+      <td>آدرس پایه API سرور با <code>/api/v1</code></td>
+    </tr>
+    <tr>
+      <td><code>BACKEND_HMAC_SECRET</code></td>
+      <td>✅ بله (یکسان)</td>
+      <td>✅ بله (یکسان)</td>
+      <td>✅ بله (<code>HMAC_SECRET</code>)</td>
+      <td>کلید امضای ارتباط امن اپ با سرور</td>
+    </tr>
+    <tr>
+      <td><code>BAZAAR_RSA_PUBLIC_KEY</code></td>
+      <td>✅ بله</td>
+      <td>❌ لازم نیست</td>
+      <td>❌ لازم نیست</td>
+      <td>کلید عمومی RSA پیشخان کافه‌بازار برای SDK پولکی</td>
+    </tr>
+    <tr>
+      <td><code>MYKET_RSA_PUBLIC_KEY</code></td>
+      <td>❌ لازم نیست</td>
+      <td>✅ بله</td>
+      <td>❌ لازم نیست</td>
+      <td>کلید عمومی RSA پنل مایکت برای <code>IabHelper</code></td>
+    </tr>
+    <tr>
+      <td>توکن API پیشخان بازار</td>
+      <td>❌ هرگز</td>
+      <td>❌ هرگز</td>
+      <td>✅ کارت «اتصال کافه‌بازار»</td>
+      <td>برای استعلام سرورساید خریدهای کافه‌بازار</td>
+    </tr>
+    <tr>
+      <td>کلید JWT تخفیف پویا بازار</td>
+      <td>❌ لازم نیست</td>
+      <td>❌ لازم نیست</td>
+      <td>✅ کارت «اتصال کافه‌بازار» (اختیاری)</td>
+      <td>اعمال کد تخفیف واقعی در درگاه کافه‌بازار</td>
+    </tr>
+    <tr>
+      <td><code>Access Token</code> مایکت</td>
+      <td>❌ هرگز</td>
+      <td>❌ هرگز</td>
+      <td>✅ کارت «اتصال مایکت»</td>
+      <td>هدر <code>X-Access-Token</code> برای تایید خریدهای مایکت</td>
+    </tr>
+    <tr>
+      <td>نام پکیج اپ</td>
+      <td><code>com.AMessage.apktak</code></td>
+      <td><code>com.AMessage.apktak</code></td>
+      <td>در هر دو کارت بازار و مایکت</td>
+      <td>در هر دو مارکت و پنل باید دقیقاً هم‌نام باشد</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ================= 6. پلن‌ها و تفاوت‌ها ================= -->
+<section id="plans">
+  <h2><span class="n">۶</span>تنظیم پلن‌ها، مارکت هدف و تفاوت‌های بازار و مایکت</h2>
+
+  <h3>نحوه فیلتر شدن پلن‌ها بر اساس مارکت</h3>
+  <p>در صفحه <b>«پلن‌ها و مارکت‌ها»</b> برای هر پلن گزینه‌ای با عنوان <b>«مارکت هدف»</b> وجود دارد:</p>
+  <ul>
+    <li><b>همه مارکت‌ها (<code>all</code>) — پیشنهادی:</b> پلن هم در نسخه کافه‌بازار و هم در نسخه مایکت نمایش داده می‌شود. فقط کافیست در پیشخان بازار و پنل مایکت محصولی با همین <code>SKU</code> ساخته باشید.</li>
+    <li><b>فقط کافه‌بازار (<code>bazaar</code>):</b> فقط وقتی اپ نسخه کافه‌بازار درخواست بدهد نمایش داده می‌شود (در نسخه مایکت مخفی است).</li>
+    <li><b>فقط مایکت (<code>myket</code>):</b> فقط برای کاربران نسخه <code>AndroidMyket</code> نمایش داده می‌شود.</li>
+    <li><b>مستقیم (<code>direct</code>):</b> برای خرید/اعطای مستقیم از پنل بدون وابستگی به مارکت‌ها.</li>
+  </ul>
+
+  <h3>تفاوت‌های فنی پرداخت بین کافه‌بازار و مایکت</h3>
+  <table>
+    <tr><th>ویژگی</th><th>در نسخه کافه‌بازار</th><th>در نسخه مایکت (<code>AndroidMyket</code>)</th></tr>
+    <tr>
+      <td><b>کد تخفیف / تخفیف پلن‌ها</b></td>
+      <td>اگر «کلید JWT تخفیف پویا» در پنل تنظیم شده باشد، کد تخفیف به‌صورت واقعی مبلغ درگاه کافه‌بازار را کم می‌کند.</td>
+      <td>مایکت JWT تخفیف پویا ندارد؛ API <code>subscription/dynamic-discount</code> بدون خطا مقدار <code>has_discount=false</code> برمی‌گرداند. برای تخفیف در مایکت از سیستم کمپین/قیمت‌گذاری خود پنل مایکت استفاده کنید.</td>
+    </tr>
+    <tr>
+      <td><b>تایید خرید در سرور</b></td>
+      <td>استعلام با <code>BazaarClient</code> و توکن پیشخان بازار.</td>
+      <td>استعلام با <code>MyketClient</code> و <code>X-Access-Token</code> (پشتیبانی خودکار از اشتراک و محصول درون‌برنامه‌ای).</td>
+    </tr>
+    <tr>
+      <td><b>نمایش در بخش خریدهای پنل</b></td>
+      <td>در ستون «مارکت» با نشان <b>کافه‌بازار</b> و در خلاصه اشتراک‌ها مشخص می‌شود.</td>
+      <td>در ستون «مارکت» با نشان <b>مایکت</b> نمایش داده می‌شود و دکمه همگام‌سازی هر دو مارکت را با هم بروزرسانی می‌کند.</td>
+    </tr>
+    <tr>
+      <td><b>بسته شدن یا بازپرداخت خرید</b></td>
+      <td>لغو خرید در پنل توکن را مسدود و اشتراک را فوراً قطع می‌کند.</td>
+      <td>دقیقاً همان منطق بن‌بست توکن اعمال می‌شود و «بازیابی خرید» دیگر آن رسید را زنده نمی‌کند.</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ================= 7. امضای دیجیتال ================= -->
+<section id="signing">
+  <h2><span class="n">۷</span>امضای دیجیتال (Keystore) و نکات انتشار</h2>
+  <p>هر دو فایل <code>app/build.gradle.kts</code> و <code>AndroidMyket/app/build.gradle.kts</code> تنظیمات Release یکسانی دارند و از متغیرهای محیطی زیر (یا فایل پیش‌فرض <code>my-upload-key.jks</code> در ریشه هر پروژه) با نام مستعار <code>upload</code> استفاده می‌کنند:</p>
+  <pre>KEYSTORE_PATH=/path/to/my-upload-key.jks
+STORE_PASSWORD=your_store_password
+KEY_PASSWORD=your_key_password</pre>
+  <div class="ok"><b>توصیه کاربردی:</b> چون هر دو نسخه دارای پکیج‌نیم <code>com.AMessage.apktak</code> هستند، هر دو APK/AAB را با <b>یک فایل Keystore یکسان</b> امضا کنید. با این کار اگر کاربری اپ را قبلاً از یک مارکت نصب کرده باشد، در صورت نیاز می‌تواند بدون خطای امضا نسخه جدید را به‌روز کند و همچنین اثر انگشت SHA-1/SHA-256 اپ شما در پنل‌ها یکپارچه می‌ماند.</div>
+  <div class="warn">نسخه Release را حتماً با <code>minifyEnabled = true</code> و تنظیمات <code>proguard-rules.pro</code> موجود بیلد کنید تا قوانین حفظ کلاس‌های پرداخت (Poolakey در ریشه و <code>ir.myket.billingclient</code> / AIDL در <code>AndroidMyket</code>) اعمال شوند.</div>
+</section>
+
+<!-- ================= 8. تست و عیب‌یابی ================= -->
+<section id="troubleshoot">
+  <h2><span class="n">۸</span>چک‌لیست تست پیش از انتشار و عیب‌یابی سریع</h2>
+
+  <h3>چک‌لیست پیش از انتشار</h3>
+  <ul>
+    <li>در پنل PHP منوی <b>«پلن‌ها و مارکت‌ها»</b> دکمه‌های <b>«تست اتصال»</b> (کافه‌بازار) و <b>«تست اتصال مایکت»</b> هر دو پیام سبز موفقیت بدهند.</li>
+    <li>در صفحه <b>داشبورد</b> پنل، وضعیت اتصال کافه‌بازار و مایکت هر دو آماده باشند.</li>
+    <li>مقدار <code>BACKEND_BASE_URL</code> در هر دو فایل <code>.env</code> با <code>https://</code> شروع شود و دامنه تست <code>api.example.com</code> باقی نمانده باشد.</li>
+    <li>حداقل یک خرید واقعی (یا تست پرداخت توسعه‌دهنده) روی گوشی مجهز به <b>کافه‌بازار</b> با خروجی ریشه، و یک خرید روی گوشی مجهز به <b>مایکت</b> با خروجی <code>AndroidMyket</code> انجام دهید و ثبت آن را با نشان مارکت مربوطه در بخش «خریدها (بازار و مایکت)» پنل بررسی کنید.</li>
+  </ul>
+
+  <h3>عیب‌یابی خطاهای رایج</h3>
+  <details>
+    <summary>خطای ۴۰۱ یا خطای امضای HMAC هنگام باز شدن اپ یا رفتن به صفحه اشتراک</summary>
+    <p>مقدار <code>BACKEND_HMAC_SECRET</code> در فایل <code>.env</code> آن سورس اندروید با <code>HMAC_SECRET</code> داخل پنل PHP مطابقت ندارد، یا پس از تغییر <code>.env</code> اپ را دوباره Clean/Rebuild نکرده‌اید.</p>
+  </details>
+  <details>
+    <summary>خطای MYKET_NOT_CONFIGURED یا MYKET_FORBIDDEN هنگام خرید در سورس مایکت</summary>
+    <p>در پنل PHP بخش «پلن‌ها و مارکت‌ها ← اتصال مایکت»، مقدار <code>Access Token</code> مایکت وارد نشده، منقضی شده، یا برای برنامه (پکیج‌نیم) دیگری ساخته شده است. توکن صحیح را از پنل مایکت کپی کرده، ذخیره کنید و دکمه «تست اتصال مایکت» را بزنید.</p>
+  </details>
+  <details>
+    <summary>درگاه پرداخت مایکت باز نمی‌شود یا خطای RSA / Billing می‌دهد</summary>
+    <p>مطمئن شوید اپ رسمی <b>مایکت</b> روی گوشی نصب و وارد حساب شده است، <code>MYKET_RSA_PUBLIC_KEY</code> در <code>AndroidMyket/.env</code> بدون کاراکتر اضافه وارد شده، و محصول با همان <code>SKU</code> در پنل توسعه‌دهندگان مایکت در وضعیت فعال قرار دارد.</p>
+  </details>
+  <details>
+    <summary>خرید موفق بوده اما در صفحه اشتراک پیام «MYKET_INVALID_PURCHASE» یا «مسدود» دیده می‌شود</summary>
+    <p>دو حالت دارد: یا توکن خرید قبلاً توسط مدیر در بخش «خریدها» پنل لغو/مسدود شده است (بن‌بست ضدتقلب)، یا <code>packageName</code> در کارت اتصال مایکت پنل با پکیج‌نیم اپ (<code>com.AMessage.apktak</code>) یکسان نیست.</p>
+  </details>
+  <details>
+    <summary>یک پلن در کافه‌بازار دیده می‌شود اما در مایکت دیده نمی‌شود (یا برعکس)</summary>
+    <p>در پنل PHP منوی «پلن‌ها و مارکت‌ها»، فیلد <b>«مارکت هدف»</b> آن پلن را بررسی کنید که روی <code>همه مارکت‌ها</code> یا مارکت متناظر تنظیم شده باشد و پلن در وضعیت فعال باشد.</p>
+  </details>
+</section>
+
+<p class="foot">مستند راهنمای پیکربندی دو سورس پیامک‌یار (کافه‌بازار و AndroidMyket) + پنل یکپارچه v2.0.37</p>
+</div>
+</body>
+</html>

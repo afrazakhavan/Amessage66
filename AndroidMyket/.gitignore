@@ -1,0 +1,21 @@
+# Gradle & Kotlin build caches (prevents GitHub sync conflicts)
+.gradle/
+.kotlin/
+.build-outputs/
+build/
+app/build/
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local secrets & keystores (use AI Studio Secrets panel or server-side .env)
+.env
+local.properties
+*.jks
+*.keystore
+cpanel-admin-panel/.env
+cpanel-admin-panel/install.lock
+cpanel-admin-panel/storage/backups/*.zip

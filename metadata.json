@@ -1,0 +1,6 @@
+{
+  "name": "AMessage(دیوار آتشین ضد تبلیغ)",
+  "description": "تشخیص هوشمند و تفکیک کامل پیامک‌های تبلیغاتی و اسپم از پیام‌های مهم بانکی و شخصی با کمک هوش مصنوعی و الگوریتم‌های بومی ایران",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
